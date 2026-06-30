@@ -8,27 +8,13 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-import main.java.annotation.*;
-import main.java.utils.PackageScanner;
 
 public class FrontControllerServlet extends HttpServlet {
 
     private String controllersPackage;
     private List<String> listControllers;
 
-    
-    
-    
-    @Override
-    public void init() throws ServletException {
-        try {
-            loadParams();
-            scanControllers();
-        } catch (Exception e) {
-            throw new ServletException("Échec: ", e);
-        }
-    }
-
+  
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         processRequest(req, res);
@@ -37,24 +23,6 @@ public class FrontControllerServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
         processRequest(req, res);
-    }
-
-    // Pour charger tous les parametres de la FrontControllerServlet
-    private void loadParams() {
-        // package des @Controller
-        final String PACKAGE_NAME_PARAM = "controller_package_name";
-        this.controllersPackage = this.getInitParameter(PACKAGE_NAME_PARAM);
-    }
-
-    private void scanControllers()
-            throws ServletException, IOException, ClassNotFoundException {
-        if (this.controllersPackage == null || this.controllersPackage.trim().isEmpty()) {
-            throw new ServletException("Le paramètre d'initialisation 'controller_package_name' est manquant.");
-        }
-
-        this.listControllers = PackageScanner.getAnnotatedClassesNamesInPackage(
-                controllersPackage,
-                Controller.class);
     }
 
     private void processRequest(HttpServletRequest req, HttpServletResponse res) throws IOException {
