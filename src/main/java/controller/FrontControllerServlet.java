@@ -16,6 +16,9 @@ public class FrontControllerServlet extends HttpServlet {
     private String controllersPackage;
     private List<String> listControllers;
 
+    
+    
+    
     @Override
     public void init() throws ServletException {
         try {
@@ -37,21 +40,21 @@ public class FrontControllerServlet extends HttpServlet {
     }
 
     // Pour charger tous les parametres de la FrontControllerServlet
-    private void loadParams(){
+    private void loadParams() {
         // package des @Controller
         final String PACKAGE_NAME_PARAM = "controller_package_name";
         this.controllersPackage = this.getInitParameter(PACKAGE_NAME_PARAM);
     }
 
     private void scanControllers()
-    throws ServletException, IOException, ClassNotFoundException {
+            throws ServletException, IOException, ClassNotFoundException {
         if (this.controllersPackage == null || this.controllersPackage.trim().isEmpty()) {
             throw new ServletException("Le paramètre d'initialisation 'controller_package_name' est manquant.");
         }
 
         this.listControllers = PackageScanner.getAnnotatedClassesNamesInPackage(
-            controllersPackage,
-            Controller.class);
+                controllersPackage,
+                Controller.class);
     }
 
     private void processRequest(HttpServletRequest req, HttpServletResponse res) throws IOException {
@@ -62,7 +65,6 @@ public class FrontControllerServlet extends HttpServlet {
         }
 
         res.setContentType("text/html;charset=UTF-8");
-
 
         try (PrintWriter out = res.getWriter()) {
             out.println("<!DOCTYPE html><html><body>");
@@ -78,5 +80,5 @@ public class FrontControllerServlet extends HttpServlet {
             res.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Erreur interne du framework.");
         }
     }
-    
+
 }
