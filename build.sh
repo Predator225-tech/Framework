@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Configuration
-PROJECT_NAME="neksus"
+PROJECT_NAME="MyFramework"
 JAR_NAME="${PROJECT_NAME}.jar"
 SRC_DIR="src"
 OUT_DIR="bin"
